@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MALEJA SHOP | Moda Femenina Colombia</title>
+    
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Iconos -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        :root {
+            --color-text: #1a1a1a;
+            --color-bg: #fcf9f2; /* Color Crema Lino Sólido */
+            --color-accent: #000000;
+            --color-divider: #bfaea4; /* Tono tierra suave para decoraciones */
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+            --header-height: 60px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-text);
+            background-color: var(--color-bg);
+            padding-top: 0;
+            overflow-x: hidden;
+        }
+
+        /* --- HERO --- */
+        .hero {
+            text-align: center; 
+            padding: 60px 20px 40px;
+            background: #ffffff;
+            border-bottom: 1px solid #efebe4;
+        }
+        .hero h1 { 
+            font-family: var(--font-display); 
+            font-size: 3.5rem; 
+            letter-spacing: 4px; 
+            margin-bottom: 5px;
+            line-height: 1.1;
+            font-weight: 600;
+        }
+        .hero p { text-transform: uppercase; font-size: 0.85rem; letter-spacing: 3px; color: #666; }
+
+        @media (max-width: 768px) {
+            .hero { padding: 40px 15px 25px; }
+            .hero h1 { font-size: 2.5rem; letter-spacing: 2px; }
+            .hero p { font-size: 0.7rem; letter-spacing: 2px; }
+        }
+
+        /* --- NAVEGACIÓN STICKY --- */
+        .navbar {
+            position: -webkit-sticky;
+            position: sticky;
+            top: 0;
+            width: 100%; 
+            height: auto;
+            min-height: var(--header-height);
+            background: rgba(252, 249, 242, 0.98);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #dcdcdc;
+            z-index: 1000;
+            display: flex; 
+            flex-direction: column;
+            align-items: center; 
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            padding: 10px 0;
+        }
+
+        .nav-label {
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #888;
+            margin-bottom: 5px;
+        }
+
+        .nav-links {
+            display: flex; gap: 20px; list-style: none;
+            overflow-x: auto; padding: 0 20px; width: 100%;
+            justify-content: center;
+            -ms-overflow-style: none; scrollbar-width: none;
+            align-items: center;
+        }
+        .nav-links::-webkit-scrollbar { display: none; }
+
+        .nav-links a {
+            text-decoration: none; color: var(--color-text);
+            text-transform: uppercase; font-size: 0.8rem;
+            letter-spacing: 1px; font-weight: 700;
+            white-space: nowrap; padding: 8px 12px; position: relative;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+        .nav-links a:hover { background-color: #eee; }
+
+        @media (max-width: 768px) { 
+            .navbar { align-items: flex-start; padding-left: 0; }
+            .nav-label { padding-left: 20px; }
+            .nav-links { justify-content: flex-start; gap: 10px; padding-bottom: 5px; } 
+        }
+
+        /* --- BARRA DE CONFIANZA --- */
+        .trust-bar {
+            background-color: #ffffff;
+            padding: 20px 10px;
+            text-align: center;
+            margin-bottom: 50px;
+            border-bottom: 1px solid #efebe4;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .trust-item {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+        }
+        .trust-item i { color: #25D366; font-size: 1.1rem; }
+
+        @media (max-width: 600px) {
+            .trust-bar { gap: 10px; padding: 15px 5px; }
+            .trust-item { font-size: 0.7rem; width: 45%; justify-content: center; }
+        }
+
+        /* --- DIVISORES DE MARCA --- */
+        .brand-divider {
+            text-align: center;
+            padding: 20px 20px 60px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .brand-divider p {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-style: italic;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .brand-divider::before {
+            content: "〰 🌸 〰";
+            display: block;
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--color-divider);
+            margin-bottom: 15px;
+            letter-spacing: 4px;
+        }
+
+        /* --- LAYOUT Y COLECCIONES --- */
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 20px; }
+
+        .collection-block {
+            margin-bottom: 20px; 
+            scroll-margin-top: 140px; 
+            padding-bottom: 40px;
+            position: relative;
+            border-bottom: none; 
+        }
+
+        .section-title {
+            text-align: center; margin-bottom: 20px; position: relative;
+        }
+
+        .section-title h2 {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            text-transform: uppercase; letter-spacing: 2px;
+            display: inline-block; background: transparent; 
+            padding: 0 20px; z-index: 2; position: relative;
+            text-shadow: 2px 2px 0px rgba(255,255,255,1);
+        }
+
+        @media (max-width: 768px) {
+            .section-title h2 { font-size: 1.8rem; letter-spacing: 1px; padding: 0 10px; }
+            .brand-divider p { font-size: 1.1rem; }
+        }
+
+        .collection-info {
+            text-align: center; margin-bottom: 30px;
+            font-size: 0.9rem; letter-spacing: 1px; color: #444;
+            display: flex; justify-content: center; align-items: center;
+            gap: 15px; flex-wrap: wrap;
+        }
+
+        .info-pill {
+            display: inline-block; padding: 5px 15px;
+            border: 1px solid #d4cfc5; border-radius: 20px;
+            background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+        }
+        .info-label { font-weight: 700; margin-right: 5px; text-transform: uppercase; font-size: 0.75rem; }
+        .price-tag { font-weight: 700; color: #000; border-color: #000; background-color: #fff; }
+
+        .grid {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; 
+        }
+        @media (min-width: 768px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
+        @media (min-width: 1024px) { .grid { grid-template-columns: repeat(4, 1fr); gap: 25px; } }
+        @media (min-width: 1600px) { .grid { grid-template-columns: repeat(5, 1fr); } }
+
+        .card {
+            position: relative; aspect-ratio: 3/4; overflow: hidden;
+            border-radius: 4px; background-color: #fff; cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .card img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); display: block;
+        }
+        .card:hover img { transform: scale(1.08); }
+        .card:hover::after { opacity: 1; }
+        .card::after {
+            content: ''; position: absolute; inset: 0;
+            background: rgba(0,0,0,0.05) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="white" viewBox="0 0 256 256"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"></path></svg>') center no-repeat;
+            background-size: 40px; opacity: 0; transition: opacity 0.3s;
+        }
+
+        .cat-footer { text-align: center; margin-top: 30px; }
+        .btn-consultar {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 12px 30px; background-color: #fff; color: #111;
+            border: 1px solid #111; text-transform: uppercase; font-size: 0.8rem;
+            letter-spacing: 2px; text-decoration: none; transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .btn-consultar:hover { background-color: #111; color: #fff; }
+
+        /* --- LIGHTBOX --- */
+        .lightbox {
+            position: fixed; inset: 0; background: rgba(252, 249, 242, 0.98);
+            z-index: 2000; display: none; 
+            justify-content: center; align-items: center;
+            opacity: 0; transition: opacity 0.3s ease;
+            flex-direction: column;
+        }
+        .lightbox.active { display: flex; opacity: 1; }
+
+        .lightbox-scroll-area {
+            width: 100%; height: 100%; overflow: auto; 
+            display: flex; justify-content: center; align-items: center;
+            cursor: zoom-in; padding-bottom: 90px;
+        }
+
+        .lightbox-img {
+            max-width: 95%; max-height: 80vh; 
+            object-fit: contain;
+            transition: transform 0.3s ease;
+            transform-origin: top left;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+
+        .lightbox-scroll-area.zoomed { cursor: zoom-out; display: block; }
+        .lightbox-scroll-area.zoomed .lightbox-img {
+            max-width: none; max-height: none;
+            width: 200%; height: auto; margin: 0;
+        }
+
+        .lightbox-close {
+            position: fixed; top: 20px; right: 20px;
+            background: rgba(255,255,255,0.8); border: none; border-radius: 50%;
+            width: 44px; height: 44px; font-size: 2rem;
+            cursor: pointer; color: #333; z-index: 2001;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .lightbox-action-bar {
+            position: fixed; bottom: 30px; left: 50%;
+            transform: translateX(-50%); z-index: 2005;
+            display: flex; gap: 15px; width: 90%; max-width: 400px;
+            justify-content: center;
+        }
+
+        .btn-pedir-ahora {
+            background-color: #25D366; color: #fff; text-decoration: none;
+            padding: 15px 25px; border-radius: 50px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 1px;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            display: flex; align-items: center; gap: 10px;
+            transition: transform 0.2s; font-size: 0.9rem; white-space: nowrap;
+            width: 100%; justify-content: center;
+        }
+        .btn-pedir-ahora:hover { transform: scale(1.05); background-color: #1ebc57; }
+
+        .zoom-hint {
+            position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%);
+            background: rgba(0,0,0,0.5); color: #fff; padding: 5px 12px;
+            border-radius: 20px; font-size: 0.75rem; pointer-events: none;
+            opacity: 0.8; z-index: 2002;
+        }
+
+        .wa-float {
+            position: fixed; bottom: 30px; right: 30px;
+            background-color: #25D366; color: white; width: 60px; height: 60px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 30px; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 1500; transition: transform 0.3s; text-decoration: none;
+        }
+        .wa-float:hover { transform: scale(1.1); }
+        footer { background: #111; color: #fff; text-align: center; padding: 40px 20px; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <h1>MALEJA SHOP</h1>
+        <p>Moda Femenina · Colombia</p>
+    </header>
+
+    <nav class="navbar">
+        <span class="nav-label">COLECCIONES:</span>
+        <ul class="nav-links">
+            <li><a href="#lino">Lino</a></li>
+            <li><a href="#ojalillo">Ojalillo</a></li>
+            <li><a href="#tops">Crop Tops</a></li>
+            <li><a href="#bodys">Bodys</a></li>
+            <li><a href="#basicas">Básicas</a></li>
+        </ul>
+    </nav>
+
+    <div class="trust-bar">
+        <div class="trust-item"><i class="ph ph-check-circle"></i> Envíos a toda Colombia</div>
+        <div class="trust-item"><i class="ph ph-check-circle"></i> Tallas reales</div>
+        <div class="trust-item"><i class="ph ph-whatsapp-logo"></i> Atención directa por WhatsApp</div>
+        <div class="trust-item"><i class="ph ph-shield-check"></i> Compra segura</div>
+    </div>
+
+    <div class="container">
+
+        <!-- LINO -->
+        <div id="lino" class="collection-block">
+            <div class="section-title">
+                <h2>Blusa en Lino 🌸</h2>
+            </div>
+            <div class="collection-info">
+                <div class="info-pill"><span class="info-label">Tallas:</span> S · M · L</div>
+                <div class="info-pill price-tag"><span class="info-label">Precio:</span> $65.000 ⬇️</div>
+            </div>
+            <div class="grid">
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/3xjLY0tJ/Whats_App_Image_2026_02_01_at_11_32_29_AM.jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/mg3dB1mP/Whats_App_Image_2026_02_01_at_11_32_30_AM.jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/4xR8DQQN/Whats_App_Image_2026_02_01_at_11_32_30_AM_(1).jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/Bn5h4PmZ/Whats_App_Image_2026_02_01_at_11_32_30_AM_(2).jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/sgPnsGTg/Whats_App_Image_2026_02_01_at_11_32_30_AM_(3).jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/ht8CcQ2z/Whats_App_Image_2026_02_01_at_11_32_30_AM_(4).jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/7Z1BwJK1/Whats_App_Image_2026_02_01_at_11_32_31_AM.jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/bw06pSmt/Whats_App_Image_2026_02_01_at_11_32_31_AM_(1).jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/dVRWwZ5d/Whats_App_Image_2026_02_01_at_11_32_31_AM_(2).jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/x1GsnN6L/Whats_App_Image_2026_02_01_at_11_32_31_AM_(3).jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/fbw8LWPd/Whats_App_Image_2026_02_01_at_11_32_32_AM.jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/8C1Z5kY6/Whats_App_Image_2026_02_01_at_11_32_32_AM_(1).jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/tgXBTRcn/Whats_App_Image_2026_02_01_at_11_32_32_AM_(2).jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+            </div>
+            <div class="cat-footer">
+                <a href="https://wa.me/573188535607?text=Hola%20Maleja%20Shop%20%F0%9F%92%96%2C%20quiero%20informaci%C3%B3n%20sobre%20Lino" class="btn-consultar"><i class="ph ph-whatsapp-logo"></i> Cotizar Lino</a>
+            </div>
+        </div>
+
+        <!-- DIVIDER 1 -->
+        <div class="brand-divider">
+            <p>Diseñamos y confeccionamos en Bucaramanga, con manos locales y visión de futuro.</p>
+        </div>
+
+        <!-- OJALILLO -->
+        <div id="ojalillo" class="collection-block">
+            <div class="section-title">
+                <h2>Blusas ojaillo copa 🌸</h2>
+            </div>
+            <div class="collection-info">
+                <div class="info-pill"><span class="info-label">Tallas:</span> S · M · L</div>
+                <div class="info-pill price-tag"><span class="info-label">Precio:</span> $48.000 ⬇️</div>
+            </div>
+            <div class="grid">
+                <div class="card" onclick="openLightbox(this)">
+    <img src="https://i.postimg.cc/59Grqkn0/Whats-App-Image-2026-02-01-at-11-33-15-AM.jpg" loading="lazy" onerror="this.parentElement.style.display='none'">
+  </div>
+
+  <div class="card" onclick="openLightbox(this)">
+    <img src="https://i.postimg.cc/v8jKLS3T/Whats-App-Image-2026-02-01-at-11-33-15-AM-(1).jpg" loading="lazy" onerror="this.parentElement.style.display='none'">
+  </div>
+
+  <div class="card" onclick="openLightbox(this)">
+    <img src="https://i.postimg.cc/8k3YBntC/Whats-App-Image-2026-02-01-at-11-33-15-AM-(2).jpg" loading="lazy" onerror="this.parentElement.style.display='none'">
+  </div>
+
+  <div class="card" onclick="openLightbox(this)">
+    <img src="https://i.postimg.cc/fT9rHjrL/Whats-App-Image-2026-02-01-at-11-33-16-AM.jpg" loading="lazy" onerror="this.parentElement.style.display='none'">
+  </div>
+
+  <div class="card" onclick="openLightbox(this)">
+    <img src="https://i.postimg.cc/8k3YBnts/Whats-App-Image-2026-02-01-at-11-33-16-AM-(1).jpg" loading="lazy" onerror="this.parentElement.style.display='none'">
+  </div>
+
+  <div class="card" onclick="openLightbox(this)">
+    <img src="https://i.postimg.cc/QxTy6kyN/Whats-App-Image-2026-02-01-at-11-33-16-AM-(2).jpg" loading="lazy" onerror="this.parentElement.style.display='none'">
+  </div>
+
+  <div class="card" onclick="openLightbox(this)">
+    <img src="https://i.postimg.cc/15qjWcjy/Whats-App-Image-2026-02-01-at-11-33-16-AM-(3).jpg" loading="lazy" onerror="this.parentElement.style.display='none'">
+  </div>
+
+  <div class="card" onclick="openLightbox(this)">
+    <img src="https://i.postimg.cc/yYZbfXbh/Whats-App-Image-2026-02-01-at-11-33-17-AM.jpg" loading="lazy" onerror="this.parentElement.style.display='none'">
+  </div>
+
+  <div class="card" onclick="openLightbox(this)">
+    <img src="https://i.postimg.cc/Ghy5MJ59/Whats-App-Image-2026-02-01-at-11-33-17-AM-(1).jpg" loading="lazy" onerror="this.parentElement.style.display='none'">
+  </div>
+
+  <div class="card" onclick="openLightbox(this)">
+    <img src="https://i.postimg.cc/7Y2WBMWf/Whats-App-Image-2026-02-01-at-11-33-17-AM-(2).jpg" loading="lazy" onerror="this.parentElement.style.display='none'">
+  </div>
+
+  <div class="card" onclick="openLightbox(this)">
+    <img src="https://i.postimg.cc/PrwR6zRY/Whats-App-Image-2026-02-01-at-11-33-17-AM-(3).jpg" loading="lazy" onerror="this.parentElement.style.display='none'">
+  </div>
+            <div class="cat-footer">
+                <a href="https://wa.me/573188535607?text=Hola%20Maleja%20Shop%20%F0%9F%92%96%2C%20quiero%20informaci%C3%B3n%20sobre%20Ojalillo" class="btn-consultar"><i class="ph ph-whatsapp-logo"></i> Cotizar Ojalillo</a>
+            </div>
+        </div>
+
+        <!-- DIVIDER 2 -->
+        <div class="brand-divider">
+            <p>No producimos en masa. Preferimos cuidar cada detalle.</p>
+        </div>
+
+        <!-- CROP TOPS -->
+        <div id="tops" class="collection-block">
+            <div class="section-title">
+                <h2>Crop top 🌸</h2>
+            </div>
+            <div class="collection-info">
+                <div class="info-pill"><span class="info-label">Tallas:</span> Única (se adapta S·M·L)</div>
+                <div class="info-pill price-tag"><span class="info-label">Precio:</span> $50.000 ⬇️</div>
+            </div>
+            <div class="grid">
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/sDT44BVV/Whats_App_Image_2026_02_01_at_11_34_42_AM.jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/7YHNz1yZ/Whats_App_Image_2026_02_01_at_11_34_42_AM_(1).jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/VLfFt9cN/Whats_App_Image_2026_02_01_at_11_34_42_AM_(2).jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/ZKbLNPhC/Whats_App_Image_2026_02_01_at_11_34_42_AM_(3).jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/rFV94GLz/Whats_App_Image_2026_02_01_at_11_34_42_AM_(4).jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/m2myycbt/Whats_App_Image_2026_02_01_at_11_34_43_AM.jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/ZKwxx9Tq/Whats_App_Image_2026_02_01_at_11_34_43_AM_(1).jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/4NWQQKJy/Whats_App_Image_2026_02_01_at_11_34_43_AM_(2).jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/sDT44BVP/Whats_App_Image_2026_02_01_at_11_34_44_AM.jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/VLKWWSYr/Whats_App_Image_2026_02_01_at_11_34_44_AM_(1).jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/VLKWWSYt/Whats_App_Image_2026_02_01_at_11_34_44_AM_(2).jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/NfdkkygT/Whats_App_Image_2026_02_01_at_11_34_44_AM_(3).jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/3xWCSKRv/Whats_App_Image_2026_02_01_at_11_34_45_AM.jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/TYtJJyRc/Whats_App_Image_2026_02_01_at_11_34_45_AM_(1).jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/RVgLL3ML/Whats_App_Image_2026_02_01_at_11_34_45_AM_(2).jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/RVgLL3MR/Whats_App_Image_2026_02_01_at_11_34_45_AM_(3).jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+            </div>
+            <div class="cat-footer">
+                <a href="https://wa.me/573188535607?text=Hola%20Maleja%20Shop%20%F0%9F%92%96%2C%20quiero%20informaci%C3%B3n%20sobre%20Crop%20Tops" class="btn-consultar"><i class="ph ph-whatsapp-logo"></i> Cotizar Tops</a>
+            </div>
+        </div>
+
+        <!-- DIVIDER 3 -->
+        <div class="brand-divider">
+            <p>Moda femenina hecha en Colombia, para cuerpos reales.</p>
+        </div>
+
+        <!-- BODYS -->
+        <div id="bodys" class="collection-block">
+            <div class="section-title">
+                <h2>Bodys 🌸</h2>
+            </div>
+            <div class="collection-info">
+                <div class="info-pill"><span class="info-label">Tallas:</span> S · M · L (con varilla)</div>
+                <div class="info-pill price-tag"><span class="info-label">Precio:</span> $65.000 ⬇️</div>
+            </div>
+            <div class="grid">
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/Bvm3qBsf/Whats-App-Image-2026-02-01-at-11-28-25-AM.jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/yNLKVyKt/Whats-App-Image-2026-02-01-at-11-28-25-AM-(1).jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/GpLrw50R/Whats-App-Image-2026-02-01-at-11-28-25-AM-(2).jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/W4NjLHRP/Whats-App-Image-2026-02-01-at-11-28-25-AM-(3).jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/yNLKVyK5/Whats-App-Image-2026-02-01-at-11-28-26-AM.jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/XvsWVk30/Whats-App-Image-2026-02-01-at-11-28-26-AM-(1).jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/R0gmML9V/Whats-App-Image-2026-02-01-at-11-28-26-AM-(2).jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/nL3xHGZz/Whats-App-Image-2026-02-01-at-11-28-26-AM-(3).jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/xd6Q03Yc/Whats-App-Image-2026-02-01-at-11-28-26-AM-(4).jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/MG9wWmxc/Whats-App-Image-2026-02-01-at-11-28-27-AM.jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+            </div>
+            <div class="cat-footer">
+                <a href="https://wa.me/573188535607?text=Hola%20Maleja%20Shop%20%F0%9F%92%96%2C%20quiero%20informaci%C3%B3n%20sobre%20Bodys" class="btn-consultar"><i class="ph ph-whatsapp-logo"></i> Cotizar Bodys</a>
+            </div>
+        </div>
+
+        <!-- DIVIDER 4 -->
+        <div class="brand-divider">
+            <p>Somos una marca pequeña, pero cada colección la pensamos en grande.</p>
+        </div>
+
+        <!-- BÁSICAS -->
+        <div id="basicas" class="collection-block">
+            <div class="section-title">
+                <h2>Básicas</h2>
+            </div>
+            <div class="grid">
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/ZKC4M4KC/Whats_App_Image_2026_02_01_at_11_31_56_AM.jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/GhHd5dhh/Whats_App_Image_2026_02_01_at_11_31_56_AM_(1).jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/m2tB5B2r/Whats_App_Image_2026_02_01_at_11_31_56_AM_(2).jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/GhHd5dhL/Whats_App_Image_2026_02_01_at_11_31_56_AM_(3).jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/tCYpMpC6/Whats_App_Image_2026_02_01_at_11_31_57_AM.jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/YqhMsMq0/Whats_App_Image_2026_02_01_at_11_31_58_AM.jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/WbCTRChk/Whats_App_Image_2026_02_01_at_11_31_59_AM.jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/5NTbcT6R/Whats_App_Image_2026_02_01_at_11_32_00_AM.jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/sDqsFqvW/Whats_App_Image_2026_02_01_at_11_32_00_AM_(1).jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/sDqsFqvp/Whats_App_Image_2026_02_01_at_11_32_00_AM_(2).jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/rF3M63KJ/Whats_App_Image_2026_02_01_at_11_32_00_AM_(3).jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/7ZzDq92c/Whats_App_Image_2026_02_01_at_11_32_01_AM.jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/7Ydwvdfd/Whats_App_Image_2026_02_01_at_11_32_01_AM_(1).jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/NfSBhS5J/Whats_App_Image_2026_02_01_at_11_32_01_AM_(2).jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/c420q2rV/Whats_App_Image_2026_02_01_at_11_32_01_AM_(3).jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/x1mY95zB/Whats_App_Image_2026_02_01_at_11_32_01_AM_(4).jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/htmgKsdY/Whats_App_Image_2026_02_01_at_11_32_01_AM_(5).jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/LsMS5Pk9/Whats_App_Image_2026_02_01_at_11_32_02_AM.jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/kgS97sSg/Whats_App_Image_2026_02_01_at_11_32_02_AM_(1).jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <div class="card" onclick="openLightbox(this)"><img src="https://i.postimg.cc/GmDrbKD3/Whats_App_Image_2026_02_01_at_11_32_02_AM_(2).jpg" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+                <!-- Eliminadas las 4 últimas imágenes que eran duplicados -->
+            </div>
+            <div class="cat-footer">
+                <a href="https://wa.me/573188535607?text=Hola%20Maleja%20Shop%20%F0%9F%92%96%2C%20quiero%20informaci%C3%B3n%20sobre%20Basicas" class="btn-consultar"><i class="ph ph-whatsapp-logo"></i> Cotizar Básicas</a>
+            </div>
+        </div>
+
+        <!-- DIVIDER 5 -->
+        <div class="brand-divider">
+            <p>Gracias por apoyar marcas locales que construyen con amor.</p>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2024 MALEJA SHOP. Moda Femenina.</p>
+        <p style="margin-top:5px; font-size: 0.7rem;">Envíos a todo Colombia</p>
+    </footer>
+
+    <!-- WHATSAPP FLOTANTE -->
+    <a href="https://wa.me/573188535607?text=Hola%20%F0%9F%91%8B%E2%9C%A8%0A%0AQuiero%20informaci%C3%B3n%20sobre%20las%20prendas%20de%20Maleja%20Shop%20%F0%9F%92%96" class="wa-float" target="_blank" title="Contactar por WhatsApp">
+        <i class="ph ph-whatsapp-logo"></i>
+    </a>
+
+    <!-- LIGHTBOX / MODAL VISUALIZADOR -->
+    <div id="lightbox" class="lightbox" onclick="handleLightboxClick(event)">
+        <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+        
+        <!-- Área scrollable para la imagen -->
+        <div id="lightbox-scroll-area" class="lightbox-scroll-area" onclick="toggleZoom(event)">
+            <img id="lightbox-img" class="lightbox-img" src="" alt="Vista previa">
+        </div>
+
+        <div class="zoom-hint">Clic en la foto para Zoom</div>
+
+        <!-- BOTÓN DE ACCIÓN ESPECÍFICO -->
+        <div class="lightbox-action-bar">
+            <a id="lightbox-wa-btn" href="#" class="btn-pedir-ahora" target="_blank">
+                <i class="ph ph-whatsapp-logo" style="font-size: 1.5rem;"></i> Pedir esta prenda
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Referencias
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const scrollArea = document.getElementById('lightbox-scroll-area');
+        const waBtn = document.getElementById('lightbox-wa-btn');
+
+        // Número de WhatsApp
+        const waNumber = "573188535607";
+
+        // Abrir visor
+        function openLightbox(card) {
+            const img = card.querySelector('img');
+            if (img) {
+                // Setear imagen
+                lightboxImg.src = img.src;
+                
+                // Configurar enlace de WhatsApp Específico
+                // Mensaje: Hola Maleja Shop 💖 Me enamoré de esta prenda 😍 ¿Está disponible en mi talla? [URL]
+                const message = `Hola Maleja Shop 💖\n\nMe enamoré de esta prenda 😍\n\n¿Está disponible en mi talla?\n\n${img.src}`;
+                const waLink = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+                waBtn.href = waLink;
+
+                lightbox.classList.add('active');
+                
+                // Resetear zoom al abrir
+                scrollArea.classList.remove('zoomed');
+                // Evitar scroll de la página de fondo
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        // Cerrar visor
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Manejar clic en el fondo gris para cerrar
+        function handleLightboxClick(event) {
+            // Si el clic es directo en el fondo oscuro (lightbox) o en el área de scroll (pero no en la imagen ni botón)
+            if (event.target.id === 'lightbox' || event.target.id === 'lightbox-scroll-area') {
+                // Solo cerrar si no estamos haciendo zoom (para evitar cierres accidentales al arrastrar)
+                if (!scrollArea.classList.contains('zoomed')) {
+                    closeLightbox();
+                }
+            }
+        }
+
+        // Alternar Zoom
+        function toggleZoom(event) {
+            // Evitar que el clic en el botón de cerrar dispare el zoom
+            if (event.target.closest('.lightbox-close')) return;
+
+            scrollArea.classList.toggle('zoomed');
+            
+            if (!scrollArea.classList.contains('zoomed')) {
+                scrollArea.scrollTo(0,0);
+            }
+        }
+
+        // Cerrar con Escape
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape") closeLightbox();
+        });
+    </script>
+
+</body>
+</html>
